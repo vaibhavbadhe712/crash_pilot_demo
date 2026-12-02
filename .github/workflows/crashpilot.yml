@@ -54,6 +54,9 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_REPOSITORY: ${{ github.repository }}
+          SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          TEAMS_WEBHOOK_URL: ${{ secrets.TEAMS_WEBHOOK_URL }}
           CRASH_TRACE_INPUT: ${{ github.event.inputs.crash_trace }}
           DRY_RUN_INPUT: ${{ github.event.inputs.dry_run }}
           CLIENT_PAYLOAD: ${{ toJson(github.event.client_payload) }}

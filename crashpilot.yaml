@@ -19,6 +19,15 @@ crashpilot:
   # Set to true only if using Shorebird OTA patching
   auto_shorebird_patch: false
 
-  # ---- Safety Settings ----
+  # ---- Safety, Rate-Limit & Smart Triage ----
   # Max reflection/self-correction turns if test/analysis fails
   max_retries: 2
+  # Max automated PRs per 24h to prevent token waste & release spam
+  max_prs_per_day: 3
+  # Set to false to only open a Backend GitHub Issue without modifying client code
+  pr_on_backend_issue: true
+
+  # ---- Team Notifications (Optional) ----
+  # slack_webhook_url: ""
+  # discord_webhook_url: ""
+  # teams_webhook_url: ""
