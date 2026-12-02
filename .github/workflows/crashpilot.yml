@@ -46,8 +46,8 @@ jobs:
       - name: 📦 Install Dependencies
         run: flutter pub get
 
-      - name: 🤖 Install CrashPilot
-        run: dart pub global activate crash_pilot
+      - name: 🤖 Install CrashPilot (Pre-release GitHub Test)
+        run: dart pub global activate --source git https://github.com/vaibhavbadhe712/crash_pilot.git
 
       - name: 🚨 Run CrashPilot Autonomous Healing
         env:
@@ -79,6 +79,7 @@ jobs:
           name: crashpilot-report
           path: |
             CRASHPILOT_PR_REPORT.md
+            CRASHPILOT_BACKEND_ISSUE.md
             SIMULATED_PR_REPORT.md
           if-no-files-found: ignore
           retention-days: 30
