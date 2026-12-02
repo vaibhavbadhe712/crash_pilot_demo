@@ -1,22 +1,28 @@
 import 'package:flutter/material.dart';
-import 'features/chat/chat_screen.dart';
+import 'package:crash_pilot_demo/core/constants/custom_color.dart';
+import 'package:crash_pilot_demo/core/dependency_injection/dependency_locator.dart';
+import 'package:crash_pilot_demo/core/navigation/navigation.dart';
 
 void main() {
-  runApp(const MyApp());
+  WidgetsFlutterBinding.ensureInitialized();
+  setupServiceLocator();
+  runApp(const CrashPilotDemoApp());
 }
 
-class MyApp extends StatelessWidget {
-  const MyApp({super.key});
+class CrashPilotDemoApp extends StatelessWidget {
+  const CrashPilotDemoApp({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'CrashPilot Demo',
+    return MaterialApp.router(
+      title: 'CrashPilot BLoC Demo',
+      debugShowCheckedModeBanner: false,
       theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
         useMaterial3: true,
+        colorSchemeSeed: CustomColor.primary,
+        scaffoldBackgroundColor: CustomColor.background,
       ),
-      home: const ChatScreen(),
+      routerConfig: appRouter,
     );
   }
 }
