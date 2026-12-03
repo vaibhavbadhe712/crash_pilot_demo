@@ -22,8 +22,7 @@ class OrderModel extends Equatable {
     return OrderModel(
       id: json['id'] as String? ?? '',
       customerName: json['customer_name'] as String? ?? 'Unknown',
-      // Reproducible backend payload contract bug for CrashPilot BLoC demo:
-      serviceTitle: json['service_title'] as String,
+      serviceTitle: json['service_title'] as String? ?? '',
       amount: (json['amount'] as num?)?.toDouble() ?? 0.0,
       status: json['status'] as String? ?? 'pending',
       createdAt: json['created_at'] as String? ?? '',
