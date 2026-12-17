@@ -12,6 +12,10 @@ on:
         description: 'Paste the raw crash stack trace here (for manual testing)'
         required: false
         default: ''
+      symbols_path:
+        description: 'Optional path to .symbols file or dir for obfuscated release traces'
+        required: false
+        default: ''
       dry_run:
         description: 'Dry run mode (uses mock AI, no API key needed)'
         required: false
@@ -58,6 +62,7 @@ jobs:
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
           TEAMS_WEBHOOK_URL: ${{ secrets.TEAMS_WEBHOOK_URL }}
           CRASH_TRACE_INPUT: ${{ github.event.inputs.crash_trace }}
+          SYMBOLS_PATH_INPUT: ${{ github.event.inputs.symbols_path }}
           DRY_RUN_INPUT: ${{ github.event.inputs.dry_run }}
           CLIENT_PAYLOAD: ${{ toJson(github.event.client_payload) }}
         run: |
@@ -66,10 +71,14 @@ jobs:
             crashpilot heal --json /tmp/crash_payload.json --source crashlytics
           elif [ -n "$CRASH_TRACE_INPUT" ]; then
             printf "%s\n" "$CRASH_TRACE_INPUT" > /tmp/manual_trace.txt
+            SYM_ARGS=""
+            if [ -n "$SYMBOLS_PATH_INPUT" ]; then
+              SYM_ARGS="--symbols $SYMBOLS_PATH_INPUT"
+            fi
             if [ "$DRY_RUN_INPUT" = "true" ]; then
-              crashpilot heal --trace /tmp/manual_trace.txt --dry-run
+              crashpilot heal --trace /tmp/manual_trace.txt $SYM_ARGS --dry-run
             else
-              crashpilot heal --trace /tmp/manual_trace.txt
+              crashpilot heal --trace /tmp/manual_trace.txt $SYM_ARGS
             fi
           else
             crashpilot simulate
