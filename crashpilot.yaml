@@ -26,6 +26,10 @@ crashpilot:
   max_prs_per_day: 3
   # Set to false to only open a Backend GitHub Issue without modifying client code
   pr_on_backend_issue: true
+  # Built-in Fail-Closed Guard for Auth/Permissions, Offline Sync & Local DB Migrations
+  high_risk_guard: true
+  # protected_paths:
+  #   - lib/feature/auth/
 
   # ---- Team Notifications (Optional) ----
   # slack_webhook_url: ""
